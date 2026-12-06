@@ -478,12 +478,7 @@ func printTokenInspection(desc *cloudflare.TokenInspection) {
 		}
 		fmt.Println("     Permission Groups:")
 		for _, grp := range policy.PermissionGroups {
-			display := coalesce(grp.Name, grp.Key, grp.ID)
-			if grp.Key != "" && grp.Key != display {
-				fmt.Printf("       - %s (%s, key: %s)\n", display, grp.ID, grp.Key)
-			} else {
-				fmt.Printf("       - %s (%s)\n", display, grp.ID)
-			}
+			fmt.Printf("       - %s (%s)\n", coalesce(grp.Name, grp.ID), grp.ID)
 		}
 	}
 }

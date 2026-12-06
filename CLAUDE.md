@@ -8,7 +8,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Prerequisites
 
-- Go 1.25 or newer
+- Go 1.26 or newer
 - `CLOUDFLARE_API_TOKEN` environment variable must be set with a token that can manage API tokens
 
 ## Build and Development Commands

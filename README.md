@@ -4,7 +4,7 @@
 `cftoken` provisions scoped Cloudflare API tokens. The CLI now relies on the official [`cloudflare-go`](https://github.com/cloudflare/cloudflare-go) SDK to fetch permission groups and create tokens.
 
 ## Prerequisites
-- Go 1.25 or newer.
+- Go 1.26 or newer.
 - Export `CLOUDFLARE_API_TOKEN` with a token that can manage API tokens.
 
 ```bash
