@@ -74,7 +74,8 @@ changelog:
 release:
   draft: false
   prerelease: auto
-  mode: append
+  mode: keep-existing
+  replace_existing_artifacts: true
   header: |
     ## cftoken {{ .Tag }}
 
