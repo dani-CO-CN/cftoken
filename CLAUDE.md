@@ -175,6 +175,12 @@ Permission templates are rendered using Go's `text/template` package:
 3. Global config defaults (`default_permissions`, `default_allowed_cidrs` if `inherit_defaults: true`)
 4. Hard-coded CLI defaults
 
+## Releases
+
+`.github/workflows/main.yml` releases with GoReleaser:
+- Merge to `main` (excluding Markdown/`LICENSE`-only changes): runs `go vet` and `go test`, tags the next version from the latest `vX.Y.Z` tag, then releases. The bump follows Conventional Commits since that tag: `type!:` / `BREAKING CHANGE:` → major, `feat:` → minor, anything else → patch. Write commit messages and PR titles (squash merges) accordingly.
+- Pushing a tag by hand releases that tag.
+
 ## Coding Conventions
 
 - Use `gofmt` and `goimports` before committing
