@@ -10,10 +10,10 @@ import (
 	"strings"
 	"time"
 
-	cf "github.com/cloudflare/cloudflare-go/v6"
-	cfoption "github.com/cloudflare/cloudflare-go/v6/option"
-	"github.com/cloudflare/cloudflare-go/v6/shared"
-	cfuser "github.com/cloudflare/cloudflare-go/v6/user"
+	cf "github.com/cloudflare/cloudflare-go/v7"
+	cfoption "github.com/cloudflare/cloudflare-go/v7/option"
+	"github.com/cloudflare/cloudflare-go/v7/shared"
+	cfuser "github.com/cloudflare/cloudflare-go/v7/user"
 )
 
 // DefaultPermissionKeys represents the fallback permission group names used when
@@ -156,7 +156,6 @@ type TokenPolicyInspection struct {
 type PermissionGroupSummary struct {
 	ID   string
 	Name string
-	Key  string
 }
 
 // PermissionGroups fetches all permission groups available to the current token.
@@ -198,9 +197,9 @@ func (c *Client) PermissionGroups(ctx context.Context) ([]PermissionGroup, error
 
 // Policy represents a Cloudflare API token policy ready to be converted to API parameters.
 type Policy struct {
-	ID               string                 `json:"id,omitempty"`
-	Effect           string                 `json:"effect"`
-	Resources        map[string]interface{} `json:"resources"`
+	ID               string                  `json:"id,omitempty"`
+	Effect           string                  `json:"effect"`
+	Resources        map[string]interface{}  `json:"resources"`
 	PermissionGroups []PolicyPermissionGroup `json:"permission_groups"`
 }
 
@@ -281,7 +280,7 @@ func buildTokenParamsFromPolicies(tokenName string, policies []Policy, expiresOn
 		// Build policy param
 		policyParam := shared.TokenPolicyParam{
 			PermissionGroups: cf.F(permGroups),
-			Resources: cf.F[shared.TokenPolicyResourcesUnionParam](resourcesParam),
+			Resources:        cf.F[shared.TokenPolicyResourcesUnionParam](resourcesParam),
 		}
 
 		// Set effect (default to "allow" if not specified)
@@ -439,7 +438,6 @@ func summarisePermissionGroups(groups []shared.TokenPolicyPermissionGroup) []Per
 		out = append(out, PermissionGroupSummary{
 			ID:   group.ID,
 			Name: group.Name,
-			Key:  group.Meta.Key,
 		})
 	}
 	return out
