@@ -280,4 +280,15 @@ See the `examples/` directory for complete examples.
 - Tests: `go test ./...`
 - Isolated cache (for sandboxed environments): `GOCACHE=$(pwd)/.cache go build ./...`
 
+### Releases
+Every merge to `main` that changes more than Markdown files or `LICENSE` runs the tests, tags the next version and publishes a release with GoReleaser. The version is derived from the [Conventional Commits](https://www.conventionalcommits.org/) since the last `vX.Y.Z` tag:
+
+| Commit messages contain | Bump | Example |
+|---|---|---|
+| `type!:` or a `BREAKING CHANGE:` footer | major | `v0.4.2` → `v1.0.0` |
+| `feat:` | minor | `v0.4.2` → `v0.5.0` |
+| anything else (`fix:`, `chore:`, …) | patch | `v0.4.2` → `v0.4.3` |
+
+Pushing a tag by hand (e.g. `git tag v0.5.0 && git push origin v0.5.0`) still releases that tag; later merges continue from it.
+
 The command is wired to stay thin; reusable logic sits under `internal/cloudflare` and `internal/config`. Keep new shared helpers in those packages, let the CLI layer focus on flag parsing and user interaction. Always run `gofmt`/`goimports` before committing. Avoid checking secrets into the repo.
